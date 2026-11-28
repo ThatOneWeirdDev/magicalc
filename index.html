@@ -90,7 +90,7 @@ body{display:flex;align-items:center;justify-content:center;font-family:-apple-s
 <script>
 (function(){
   var app=document.getElementById("stage"),num=document.getElementById("num"),disp=document.getElementById("disp"),panel=document.getElementById("panel");
-  var cur="0",acc=null,op=null,justOp=false,overwrite=false,lastOp=null,lastB=null,history=[],forced=false,capturing=false,forceCount=0,armValue=0;
+  var cur="0",acc=null,op=null,justOp=false,overwrite=false,lastOp=null,lastB=null,history=[],forced=false,capturing=false,forceCount=0,armValue=0,eqCount=0;
   var sym={"+":"+","-":"−","*":"×","/":"÷"};
 
   function U(){return app.getBoundingClientRect().width/1185}
@@ -158,7 +158,7 @@ body{display:flex;align-items:center;justify-content:center;font-family:-apple-s
   }
 
   function reset(){
-    cur="0";acc=null;op=null;justOp=false;overwrite=false;lastOp=null;lastB=null;forced=false;capturing=false;forceCount=0;
+    cur="0";acc=null;op=null;justOp=false;overwrite=false;lastOp=null;lastB=null;forced=false;capturing=false;forceCount=0;eqCount=0;
   }
 
   function pad(n){return (n<10?"0":"")+n}
@@ -198,6 +198,11 @@ body{display:flex;align-items:center;justify-content:center;font-family:-apple-s
     return forced&&capturing&&forceOk();
   }
 
+  function allRevealed(){
+    var str=forceValue();
+    return str!==null&&forceCount>=str.replace(/\D/g,"").length;
+  }
+
   function forceDigit(){
     var str=forceValue(),max=str.replace(/\D/g,"").length;
     if(cur==="Error")reset();
@@ -209,7 +214,7 @@ body{display:flex;align-items:center;justify-content:center;font-family:-apple-s
 
   function forceBack(){
     var str=forceValue();
-    forceCount--;
+    forceCount--;eqCount=0;
     cur=forceCount>0?reveal(str,forceCount):"0";
     render();
   }
@@ -249,7 +254,8 @@ body{display:flex;align-items:center;justify-content:center;font-family:-apple-s
 
   function operator(o){
     if(cur==="Error")return;
-    forced=false;capturing=false;forceCount=0;
+    var start=!forced&&o==="-"&&eligible();
+    forced=false;capturing=false;forceCount=0;eqCount=0;
     if(op&&!justOp){
       var r=calc(acc,op,parseFloat(cur));
       push(acc,op,parseFloat(cur),r);
@@ -260,11 +266,20 @@ body{display:flex;align-items:center;justify-content:center;font-family:-apple-s
       acc=parseFloat(cur);
     }
     op=o;justOp=true;overwrite=true;lastOp=null;
+    if(start){
+      forced=true;capturing=true;armValue=acc;
+      if(navigator.vibrate)navigator.vibrate(12);
+    }
     render();
   }
 
   function equals(){
     if(cur==="Error")return;
+    if(forced&&forceCount>0){
+      if(!allRevealed()){eqCount=0;return}
+      eqCount++;
+      if(eqCount<3)return;
+    }
     if(forced){
       var did=forceEquals();
       forced=false;capturing=false;forceCount=0;
@@ -370,7 +385,7 @@ body{display:flex;align-items:center;justify-content:center;font-family:-apple-s
   document.getElementById("magic").addEventListener("click",function(){
     if(!forced){
       if(!eligible())return;
-      forced=true;capturing=true;forceCount=0;
+      forced=true;capturing=true;forceCount=0;eqCount=0;
       armValue=parseFloat(cur)||0;
       if(navigator.vibrate)navigator.vibrate(12);
     }else if(capturing){
@@ -387,13 +402,17 @@ body{display:flex;align-items:center;justify-content:center;font-family:-apple-s
     if(e.target.closest("#magic"))return;
     e.stopPropagation();
     e.preventDefault();
+    if(allRevealed()&&e.target.closest("[data-a=eq]"))return equals();
     forceDigit();
   },true);
 
   document.addEventListener("keydown",function(e){
     if(e.ctrlKey||e.metaKey||e.altKey)return;
     var k=e.key;
-    if(forceActive()&&(k==="Enter"||k==="=")){forceDigit();e.preventDefault();return}
+    if(forceActive()&&(k==="Enter"||k==="=")){
+      if(allRevealed())equals();else forceDigit();
+      e.preventDefault();return;
+    }
     if(k>="0"&&k<="9")digit(k);
     else if(k==="."||k===",")dot();
     else if(k==="+"||k==="-"||k==="*"||k==="/")operator(k);
