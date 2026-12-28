@@ -9,13 +9,13 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Calculator">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="apple-touch-icon" href="icon-180.png?v=2">
 <title>Calculator</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{position:fixed;inset:0;width:100%;height:100%;margin:0;background:#000;overflow:hidden;overscroll-behavior:none}
 body{display:flex;align-items:center;justify-content:center;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Inter,Roboto,Arial,sans-serif;color:#fff;user-select:none;-webkit-user-select:none;touch-action:manipulation}
-#app{--rim:linear-gradient(180deg,rgba(255,255,255,.28) 0,rgba(255,255,255,.19) .4%,rgba(255,255,255,.12) .9%,rgba(255,255,255,.06) 1.5%,rgba(255,255,255,.03) 3%,rgba(255,255,255,0) 6%,rgba(255,255,255,0) 94%,rgba(255,255,255,.03) 97%,rgba(255,255,255,.06) 98.5%,rgba(255,255,255,.12) 99.1%,rgba(255,255,255,.19) 99.6%,rgba(255,255,255,.28) 100%);--u:calc(min(100vw / 1185, 100dvh / 1860));--st:max(env(safe-area-inset-top),calc(var(--u)*60));--sb:calc(env(safe-area-inset-bottom)*.4 + var(--u)*20);position:fixed;inset:0;background:#000;overflow:hidden}
+#app{--rim:linear-gradient(180deg,rgba(255,255,255,.2) 0,rgba(255,255,255,.13) .5%,rgba(255,255,255,.05) 1.2%,rgba(255,255,255,.025) 3%,rgba(255,255,255,0) 7%,rgba(255,255,255,0) 93%,rgba(255,255,255,.025) 97%,rgba(255,255,255,.05) 98.8%,rgba(255,255,255,.13) 99.5%,rgba(255,255,255,.2) 100%);--orim:linear-gradient(180deg,rgba(255,196,0,.6) 0,rgba(255,196,0,.45) .5%,rgba(255,196,0,.15) 1.2%,rgba(255,196,0,.07) 3%,rgba(255,196,0,0) 7%,rgba(255,196,0,0) 93%,rgba(255,196,0,.07) 97%,rgba(255,196,0,.15) 98.8%,rgba(255,196,0,.45) 99.5%,rgba(255,196,0,.6) 100%);--u:calc(min(100vw / 1185, 100dvh / 1860));--st:max(env(safe-area-inset-top),calc(var(--u)*60));--sb:calc(env(safe-area-inset-bottom)*.4 + var(--u)*20);position:fixed;inset:0;background:#000;overflow:hidden}
 #stage{position:absolute;left:50%;top:0;bottom:0;width:calc(var(--u)*1185);transform:translateX(-50%)}
 .abs{position:absolute}
 .top{top:var(--st);width:calc(var(--u)*130);height:calc(var(--u)*130);border-radius:50%;background-color:#1f1f1f;background-image:var(--rim);border:0;outline:0;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:box-shadow .3s}
@@ -30,7 +30,7 @@ body{display:flex;align-items:center;justify-content:center;font-family:-apple-s
 #panel .row{text-align:right;color:#8e8e93;font-size:calc(var(--u)*52);line-height:calc(var(--u)*78);cursor:pointer;white-space:nowrap}
 #panel .row b{display:block;color:#fff;font-weight:300;font-size:calc(var(--u)*78);line-height:calc(var(--u)*92)}
 #panel .empty{color:#8e8e93;font-size:calc(var(--u)*52);padding-bottom:calc(var(--u)*20)}
-#panel .clr{color:#f09a37;font-size:calc(var(--u)*52);margin-top:calc(var(--u)*20);cursor:pointer;line-height:calc(var(--u)*78)}
+#panel .clr{color:#ff9300;font-size:calc(var(--u)*52);margin-top:calc(var(--u)*20);cursor:pointer;line-height:calc(var(--u)*78)}
 #disp{left:0;bottom:calc(var(--sb) + var(--u)*1407.5);width:calc(var(--u)*1185);height:calc(var(--u)*210);display:flex;align-items:flex-end;justify-content:flex-end;padding-right:calc(var(--u)*55);overflow:hidden}
 #num{font-size:calc(var(--u)*200);line-height:calc(var(--u)*200);font-weight:400;white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:calc(var(--u)*-2);transition:opacity .15s}
 #num.flash{opacity:.35}
@@ -41,10 +41,10 @@ body{display:flex;align-items:center;justify-content:center;font-family:-apple-s
 .k svg{width:100%;height:100%;display:block;pointer-events:none}
 .n{background-color:#353535}
 .f{background-color:#616161}
-.o{background-color:#f09837}
+.o{background-color:#ff9300;background-image:var(--orim)}
 .o.on{background-color:#fff;background-image:none}
-.o.on svg *{stroke:#f09837}
-.o:active{background-color:#fcc88b}
+.o.on svg *{stroke:#ff9300}
+.o:active{background-color:#ffc581}
 .o.on:active{background-color:#fff}
 .f:active{background-color:#a5a5a5}
 .k.dot{font-size:calc(var(--u)*118)}
